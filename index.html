@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Alwin — Social Media Manager, Editor &amp; Videographer</title>
+<meta name="description" content="Alwin shoots, cuts and posts scroll-stopping content. Social media manager, editor and videographer for hire." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+  :root{
+    --bg:#121110;
+    --bg-2:#1a1815;
+    --panel:#201d19;
+    --panel-2:#28231c;
+    --cream:#fff9ec;
+    --cream-soft:#f3e9d3;
+    --muted:#ddcdaa;
+    --amber:#e0aa4e;
+    --amber-bright:#f6cf7d;
+    --brown:#8a6d45;
+    --line:rgba(255,249,236,.30);
+    --line-strong:rgba(246,207,125,.80);
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:clip}
+  body{
+    margin:0; background:var(--bg); color:var(--cream);
+    font-family:var(--sans); font-size:17px; line-height:1.65; font-weight:450;
+    overflow-x:hidden;
+  }
+  /* film grain + vignette */
+  body::before{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.16;
+    background-image:radial-gradient(rgba(245,234,214,.05) 1px, transparent 1.4px);
+    background-size:4px 4px; mix-blend-mode:overlay;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; z-index:59; pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 0%, transparent 68%, rgba(0,0,0,.22) 100%);
+  }
+  ::selection{background:var(--amber-bright); color:#1a1206}
+  h1,h2,h3{font-family:var(--serif); font-weight:600; line-height:1.02; margin:0}
+  a{color:inherit}
+  button{font:inherit; cursor:pointer; color:inherit; background:none; border:none}
+  :focus-visible{outline:2px solid var(--amber-bright); outline-offset:3px}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 clamp(20px,4.5vw,52px)}
+  .mono{font-family:var(--mono); font-size:.74rem; letter-spacing:.16em; text-transform:uppercase}
+  .eyebrow{font-family:var(--mono); font-size:.78rem; font-weight:500; letter-spacing:.28em; text-transform:uppercase; color:var(--amber-bright)}
+  .eyebrow::before{content:""; display:inline-block; width:34px; height:2px; background:var(--amber-bright); vertical-align:middle; margin-right:14px}
+
+  /* ---------- letterbox bars ---------- */
+  .letterbox{height:14px; background:#000; position:relative; z-index:5}
+  .letterbox.bottom{margin-top:0}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky; top:0; z-index:50; background:rgba(18,17,16,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1200px; margin:0 auto; padding:16px clamp(20px,4.5vw,52px); display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .mark{font-family:var(--serif); font-weight:600; font-size:1.55rem; letter-spacing:.34em; margin-right:auto; text-decoration:none; color:var(--cream)}
+  .mark i{color:var(--amber-bright); font-style:normal}
+  .nav-in a.link{text-decoration:none; font-size:.88rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--cream); padding:9px 14px; transition:color .2s}
+  .nav-in a.link:hover{color:var(--amber-bright)}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; text-decoration:none;
+    font-size:.86rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase;
+    border:1px solid var(--line-strong); padding:14px 28px; color:var(--cream);
+    transition:background .25s, color .25s, border-color .25s;
+  }
+  .btn:hover{background:var(--amber-bright); color:#1a1206; border-color:var(--amber-bright)}
+  .btn.solid{background:var(--amber-bright); color:#1a1206; border-color:var(--amber-bright)}
+  .btn.solid:hover{background:var(--amber-bright); border-color:var(--amber-bright)}
+  .nav-in .btn{padding:10px 22px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding-top:clamp(52px,8vw,104px); padding-bottom:clamp(44px,6vw,72px)}
+  .hero-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:clamp(36px,5vw,76px); align-items:center}
+  .name{font-size:clamp(4.6rem,13vw,10.5rem); letter-spacing:.02em; text-transform:uppercase; margin:20px 0 6px; white-space:nowrap}
+  .name .dot{color:var(--amber-bright)}
+  .role-line{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; font-size:clamp(1.25rem,2.6vw,1.7rem); color:var(--cream); font-family:var(--serif); font-style:italic}
+  .role-pill{color:var(--amber-bright); font-weight:600; display:inline-block; min-width:9.5ch}
+  .role-pill.flip{animation:fadeRole .6s ease}
+  @keyframes fadeRole{0%{opacity:0; transform:translateY(8px)}100%{opacity:1; transform:none}}
+  .lede{font-size:clamp(1.05rem,2vw,1.22rem); color:var(--cream-soft); max-width:32em; margin:26px 0 36px}
+  .lede b{color:var(--cream); font-weight:600}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+  .avail{display:flex; align-items:center; gap:10px; margin-top:34px; color:var(--cream-soft); font-weight:500}
+  .avail i{width:9px; height:9px; border-radius:50%; background:var(--amber-bright); animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25}}
+
+  /* film frame */
+  .portrait{position:relative}
+  .frame{
+    position:relative; background:#000; padding:26px 34px;
+    border:1px solid rgba(245,234,214,.22);
+    box-shadow:0 40px 80px rgba(0,0,0,.65);
+  }
+  .frame::before,.frame::after{
+    content:""; position:absolute; top:0; bottom:0; width:34px;
+    background-image:radial-gradient(circle, rgba(245,234,214,.75) 3.2px, transparent 3.7px);
+    background-size:34px 30px; background-position:center 12px; opacity:.5;
+  }
+  .frame::before{left:0}.frame::after{right:0}
+  .frame .still{position:relative; overflow:hidden; aspect-ratio:4/4.4}
+  .frame img{display:block; width:100%; height:100%; object-fit:cover; object-position:50% 34%; filter:sepia(.08) saturate(1.08) contrast(1.04) brightness(1.03)}
+  .frame .still::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,8,5,.55), transparent 28%, transparent 58%, rgba(10,8,5,.88))}
+  .rec{
+    position:absolute; top:16px; left:18px; z-index:3; display:flex; align-items:center; gap:9px;
+    color:var(--cream); background:rgba(10,8,5,.68); padding:4px 10px; font-family:var(--mono); font-size:.72rem; letter-spacing:.22em;
+  }
+  .rec i{width:9px; height:9px; border-radius:50%; background:#c0392b; animation:blink 1.4s steps(1) infinite}
+  @keyframes blink{50%{opacity:.15}}
+  .frame .tc{position:absolute; top:16px; right:18px; z-index:3; color:var(--cream); background:rgba(10,8,5,.68); padding:4px 10px; font-family:var(--mono); font-size:.72rem; letter-spacing:.18em}
+  .frame figcaption{
+    position:absolute; left:18px; right:18px; bottom:16px; z-index:3;
+    display:flex; justify-content:space-between; gap:14px; align-items:flex-end; white-space:nowrap;
+    font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--cream);
+    text-shadow:0 2px 14px rgba(0,0,0,.9);
+  }
+  .frame figcaption .mono{font-style:normal; color:var(--amber-bright); white-space:nowrap}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; background:var(--bg-2)}
+  .marquee-track{display:flex; width:max-content; animation:scroll 46s linear infinite; padding:18px 0}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-track span{font-family:var(--serif); font-style:italic; font-size:1.45rem; padding:0 26px; white-space:nowrap; color:var(--cream)}
+  .marquee-track b{color:var(--amber-bright); font-style:normal; font-size:.8rem; vertical-align:middle}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(64px,9vw,116px) 0 8px}
+  .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:22px; flex-wrap:wrap; margin-bottom:44px; border-bottom:1px solid var(--line); padding-bottom:26px}
+  .sec-head h2{font-size:clamp(2.7rem,6vw,4.6rem); margin-top:14px}
+  .sec-head h2 em{font-style:italic; color:var(--amber-bright)}
+  .sec-head .aside{color:var(--cream-soft); max-width:24em; margin:0; padding-bottom:8px}
+  .reveal.in{animation:rise .8s cubic-bezier(.22,1,.36,1) backwards}
+  @keyframes rise{from{opacity:0; transform:translateY(22px)}to{opacity:1; transform:none}}
+
+  /* ---------- services ---------- */
+  .svc-grid{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--line)}
+  .svc{
+    text-align:left; padding:36px 30px 32px; position:relative;
+    border-right:1px solid var(--line); transition:background .3s;
+  }
+  .svc:last-child{border-right:none}
+  .svc::before{content:""; position:absolute; top:-1px; left:0; right:0; height:2px; background:transparent; transition:background .3s}
+  .svc:hover{background:var(--panel)}
+  .svc[aria-selected="true"]{background:var(--panel)}
+  .svc[aria-selected="true"]::before{background:var(--amber)}
+  .svc .num{font-family:var(--mono); font-size:.82rem; font-weight:500; letter-spacing:.24em; color:var(--amber-bright)}
+  .svc h3{font-size:2rem; margin:18px 0 12px}
+  .svc p{margin:0; color:var(--cream-soft); font-size:1.02rem}
+  .svc .tag{display:block; margin-top:22px; font-family:var(--serif); font-style:italic; font-size:1.2rem; color:var(--cream-soft)}
+  .svc[aria-selected="true"] .tag{color:var(--amber-bright)}
+  .svc-panel{
+    margin-top:0; border:1px solid var(--line); border-top:none; background:var(--bg-2);
+    padding:clamp(30px,4.5vw,48px);
+    display:grid; grid-template-columns:1fr 1fr; gap:clamp(26px,4vw,56px); align-items:start;
+  }
+  .svc-panel.svc-swap > div{animation:svcIn .35s ease both}
+  .svc-panel.svc-swap .chips{animation:svcIn .35s ease .06s both}
+  @keyframes svcIn{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+  .svc-panel h3{font-size:clamp(2rem,3.6vw,2.8rem); margin-bottom:14px}
+  .svc-panel h3 em{font-style:italic; color:var(--amber-bright)}
+  .svc-panel p{margin:0; color:var(--cream); font-size:1.08rem}
+  .chips{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:10px}
+  .chips li{
+    font-size:.88rem; font-weight:500; letter-spacing:.04em; padding:9px 18px;
+    border:1px solid var(--line); border-radius:999px; color:var(--cream); background:rgba(255,249,236,.05);
+    transition:border-color .25s, color .25s;
+  }
+  .chips li:hover{border-color:var(--amber); color:var(--cream)}
+
+  /* ---------- work ---------- */
+  .filters{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:32px}
+  .chip-btn{
+    border:1px solid var(--line); border-radius:999px; padding:10px 22px;
+    font-size:.86rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--cream);
+    transition:border-color .25s, color .25s, background .25s;
+  }
+  .chip-btn:hover{border-color:var(--amber); color:var(--cream)}
+  .chip-btn[aria-pressed="true"]{background:var(--amber-bright); border-color:var(--amber-bright); color:#1a1206}
+  .filters .count{margin-left:auto; color:var(--cream-soft); font-weight:500}
+  .work-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px}
+  .work{
+    display:block; position:relative; background:var(--panel);
+    border:1px solid var(--line); overflow:hidden;
+    transition:border-color .3s ease, transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s cubic-bezier(.22,1,.36,1), background .3s ease; will-change:transform;
+  }
+  .work:hover, .work:focus-within{
+    border-color:var(--amber-bright); background:var(--panel-2); z-index:3;
+    transform:translateY(-12px) scale(1.015);
+    box-shadow:0 42px 76px rgba(0,0,0,.68), 0 26px 54px rgba(224,170,78,.26), 0 0 0 1px rgba(246,207,125,.35);
+  }
+  .work.hide{display:none}
+  .art{position:relative; display:block; width:100%; padding:0; aspect-ratio:16/10; overflow:hidden; background:#000; cursor:pointer; text-align:left}
+  .art::before,.art::after{
+    content:""; position:absolute; left:0; right:0; height:22px; z-index:4; background:#000;
+    background-image:radial-gradient(circle, rgba(245,234,214,.65) 2.6px, transparent 3.1px);
+    background-size:24px 22px; background-position:8px center;
+  }
+  .art::before{top:0}.art::after{bottom:0}
+  .art img.poster{
+    position:absolute; left:0; right:0; top:22px; bottom:22px;
+    width:100%; height:calc(100% - 44px); object-fit:cover; object-position:50% 50%;
+    display:block; transition:transform .6s ease, filter .6s ease;
+    filter:saturate(1.05) contrast(1.03);
+  }
+  .art.vert img.poster{object-position:50% 34%}
+  .work:hover .art img.poster, .work:focus-within .art img.poster{transform:scale(1.075); filter:saturate(1.16) contrast(1.06) brightness(1.07)}
+  .art .shade{position:absolute; left:0; right:0; top:22px; bottom:22px; z-index:1;
+    background:linear-gradient(180deg, rgba(8,6,4,.34), transparent 34%, transparent 58%, rgba(8,6,4,.62)); pointer-events:none}
+  .art .big{
+    position:absolute; z-index:2; right:14px; bottom:26px; font-family:var(--serif); font-weight:600;
+    font-size:4.6rem; line-height:1; color:transparent;
+    -webkit-text-stroke:1.5px rgba(255,249,236,.8);
+    text-shadow:0 2px 18px rgba(0,0,0,.45); pointer-events:none;
+  }
+  .play{
+    position:absolute; z-index:3; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:66px; height:66px; border-radius:50%;
+    border:1px solid rgba(245,234,214,.85); background:rgba(10,8,5,.5);
+    display:grid; place-items:center; pointer-events:none;
+    transition:transform .3s ease, background .3s, border-color .3s;
+  }
+  .play svg{margin-left:4px}
+  .work:hover .play, .art:focus-visible .play{transform:translate(-50%,-50%) scale(1.14); background:var(--amber-bright); border-color:var(--amber-bright); box-shadow:0 0 0 9px rgba(246,207,125,.18), 0 0 36px rgba(246,207,125,.6)}
+  .work:hover .play path, .art:focus-visible .play path{fill:#171208}
+  .dur{position:absolute; z-index:3; top:34px; right:14px; color:var(--cream); font-weight:500; background:rgba(10,8,5,.85); padding:4px 11px; border:1px solid rgba(255,249,236,.45)}
+  .scene-lbl{position:absolute; z-index:3; bottom:34px; left:14px; color:var(--cream); font-weight:500; background:rgba(10,8,5,.72); padding:3px 9px}
+  .work-body{padding:22px 24px 24px}
+  .work-body h3{font-size:1.62rem; line-height:1.16; min-height:2.32em; transition:color .3s ease}
+  .work:hover .work-body h3, .work:focus-within .work-body h3{color:var(--amber-bright)}
+  .art .big{transition:opacity .3s ease}
+  .work:hover .art .big{opacity:.95}
+  .work-body .meta{color:var(--cream-soft); margin:8px 0 16px; letter-spacing:.1em; font-size:.78rem}
+  .watch{font-size:.84rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--amber-bright); display:inline-flex; gap:8px; align-items:center; padding:6px 0}
+  .watch .arr{transition:transform .25s} .work:hover .watch .arr{transform:translateX(4px)}
+  .watch:hover{color:var(--cream)}
+  .vault{
+    margin-top:34px; display:flex; gap:22px; align-items:center; flex-wrap:wrap;
+    border:1px solid var(--line-strong); background:linear-gradient(120deg,var(--panel-2),var(--bg-2));
+    padding:clamp(28px,4vw,42px);
+  }
+  .vault h3{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+  .vault h3 em{font-style:italic; color:var(--amber-bright)}
+  .vault p{margin:8px 0 0; color:var(--cream); max-width:36em}
+  .vault .btn{margin-left:auto}
+
+  /* ---------- video lightbox ---------- */
+  .lightbox{position:fixed; inset:0; z-index:120; display:none; place-items:center; padding:20px}
+  .lightbox.open{display:grid}
+  .lb-backdrop{position:absolute; inset:0; background:rgba(6,5,4,.94); backdrop-filter:blur(8px)}
+  .lb-frame{position:relative; width:min(980px,96vw); background:#000; border:1px solid var(--line-strong); box-shadow:0 50px 110px rgba(0,0,0,.8)}
+  .lb-frame.vertical{width:min(440px,94vw)}
+  .lb-frame::before,.lb-frame::after{content:""; display:block; height:24px; background:#000;
+    background-image:radial-gradient(circle, rgba(245,234,214,.6) 2.6px, transparent 3.1px);
+    background-size:24px 24px; background-position:8px center}
+  .lb-frame video{display:block; width:100%; height:auto; max-height:min(76vh,760px); background:#000; object-fit:contain}
+  .lb-frame.vertical video{max-height:min(72vh,760px)}
+  .lb-bar{display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding:18px 22px 20px; background:var(--panel); border-top:1px solid var(--line)}
+  .lb-bar h3{font-size:clamp(1.4rem,3.4vw,1.9rem); line-height:1.15; margin-right:auto}
+  .lb-bar .meta{color:var(--cream-soft); width:100%; margin:-6px 0 0; letter-spacing:.1em; font-size:.78rem}
+  .lb-nav{display:flex; gap:10px}
+  .lb-btn{border:1px solid var(--line-strong); color:var(--cream); padding:10px 18px; font-size:.82rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase; transition:background .25s,color .25s}
+  .lb-btn:hover{background:var(--amber-bright); color:#1a1206}
+  .lb-close{position:absolute; top:36px; right:14px; z-index:5; width:44px; height:44px; border-radius:50%;
+    border:1px solid rgba(255,249,236,.7); background:rgba(10,8,5,.72); color:var(--cream); font-size:1.15rem; display:grid; place-items:center}
+  .lb-close:hover{background:var(--amber-bright); color:#1a1206}
+  body.lb-open{overflow:hidden}
+
+  /* ---------- process ---------- */
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line)}
+  .step{text-align:left; padding:34px 28px 36px; border-right:1px solid var(--line); position:relative; transition:background .3s}
+  .step:last-child{border-right:none}
+  .step::before{content:""; position:absolute; top:-1px; left:0; right:0; height:2px; background:transparent; transition:background .3s}
+  .step:hover{background:var(--panel)}
+  .step.on{background:var(--panel)}
+  .step.on::before{background:var(--amber)}
+  .step .n{font-family:var(--serif); font-style:italic; font-size:2.1rem; color:var(--cream-soft); transition:color .3s}
+  .step.on .n{color:var(--amber-bright)}
+  .step h3{font-size:1.6rem; margin:14px 0 10px}
+  .step p{margin:0; color:var(--cream-soft); font-size:1rem}
+
+  /* ---------- testimonials ---------- */
+  .voices-grid{display:grid; grid-template-columns:1.18fr .82fr; gap:26px; align-items:stretch}
+  .voices-stack{display:grid; gap:26px}
+  .voice{
+    position:relative; margin:0; overflow:hidden;
+    border:1px solid var(--line); background:var(--panel);
+    padding:clamp(32px,4vw,48px) clamp(28px,3.6vw,44px) clamp(28px,3.4vw,40px);
+    display:flex; flex-direction:column;
+    transition:border-color .3s ease, transform .45s cubic-bezier(.22,1,.36,1), background .3s ease, box-shadow .45s cubic-bezier(.22,1,.36,1); will-change:transform;
+  }
+  .voice:hover{
+    border-color:var(--amber-bright); transform:translateY(-12px) scale(1.015); background:var(--panel-2); z-index:3;
+    box-shadow:0 40px 72px rgba(0,0,0,.62), 0 24px 52px rgba(224,170,78,.24), 0 0 0 1px rgba(246,207,125,.32);
+  }
+  .voice.featured:hover{background:radial-gradient(110% 120% at 0% 0%, #453218 0%, var(--panel-2) 60%)}
+  .voice.featured{background:radial-gradient(110% 120% at 0% 0%, #332713 0%, var(--panel) 58%); justify-content:center}
+  .voice .qmark{
+    font-family:var(--serif); font-size:4.6rem; line-height:.55; color:var(--amber);
+    display:block; margin-bottom:26px; user-select:none;
+    transition:color .3s ease, transform .35s ease, text-shadow .35s ease; transform-origin:left top;
+  }
+  .voice:hover .qmark{color:var(--amber-bright); transform:scale(1.12); text-shadow:0 0 26px rgba(246,207,125,.65)}
+  .voice figcaption::before{transition:width .35s ease, background .3s ease}
+  .voice:hover figcaption::before{width:58px; background:var(--amber-bright)}
+  .voice .who{transition:color .3s ease}
+  .voice:hover .who{color:var(--amber-bright)}
+  .voice.featured .qmark{font-size:6rem; margin-bottom:34px}
+  .voice blockquote{margin:0}
+  .voice blockquote p{
+    margin:0; font-family:var(--serif); font-weight:500; color:var(--cream);
+    font-size:clamp(1.45rem,2.5vw,1.85rem); line-height:1.32;
+  }
+  .voice.featured blockquote p{font-size:clamp(1.9rem,3.6vw,2.9rem); line-height:1.22}
+  .voice figcaption{
+    margin-top:auto; padding-top:30px; display:flex; align-items:center; gap:16px;
+  }
+  .voice figcaption::before{content:""; width:38px; height:1px; background:var(--amber); flex:none}
+  .voice .who{font-size:.92rem; line-height:1.45; color:var(--cream)}
+  .voice .who .role{display:block; color:var(--cream-soft); font-size:.84rem; letter-spacing:.06em; text-transform:uppercase; margin-top:2px}
+  .voices-note{
+    margin-top:26px; display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+    color:var(--cream-soft); font-size:.95rem;
+  }
+  .voices-note .pill{
+    font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--amber-bright); border:1px solid var(--line-strong); border-radius:999px; padding:6px 14px;
+  }
+
+  /* ---------- contact ---------- */
+  .contact{padding-bottom:clamp(72px,9vw,110px)}
+  .big-cta{
+    text-align:center; position:relative; overflow:hidden;
+    border:1px solid var(--line-strong);
+    background:radial-gradient(90% 130% at 50% -10%, #3a2c1a 0%, var(--panel) 52%, var(--bg-2) 100%);
+    padding:clamp(56px,8vw,96px) 24px;
+  }
+  .big-cta::before,.big-cta::after{content:""; position:absolute; left:0; right:0; height:24px; background:#000;
+    background-image:radial-gradient(circle, rgba(245,234,214,.6) 2.6px, transparent 3.1px);
+    background-size:24px 24px; background-position:8px center}
+  .big-cta::before{top:0}.big-cta::after{bottom:0}
+  .big-cta .eyebrow::before{display:none}
+  .big-cta h2{font-size:clamp(3rem,8.5vw,6.2rem); margin:22px 0 18px}
+  .big-cta h2 em{font-style:italic; color:var(--amber-bright)}
+  .big-cta p{max-width:34em; margin:0 auto 38px; color:var(--cream); font-size:1.12rem}
+  .contact-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .email-line{margin-top:34px; display:flex; gap:14px; justify-content:center; align-items:center; flex-wrap:wrap}
+  .email-line code{font-family:var(--mono); font-size:clamp(.84rem,2.6vw,.98rem); letter-spacing:.04em; color:var(--cream); background:rgba(10,8,5,.45); border:1px solid var(--line); padding:11px 20px; border-radius:999px}
+  .copy-btn{border:1px solid var(--line-strong); border-radius:999px; padding:10px 22px; font-size:.84rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--amber-bright); transition:background .25s, color .25s}
+  .copy-btn:hover{background:var(--amber-bright); color:#1a1206}
+
+  footer{border-top:1px solid var(--line); padding-top:30px; padding-bottom:44px; display:flex; gap:16px; flex-wrap:wrap; align-items:center; color:var(--cream-soft); font-size:.92rem}
+  footer .sig{font-family:var(--serif); font-style:italic; font-size:1.25rem; color:var(--cream)}
+  footer a{font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:.82rem; text-decoration:none; color:var(--cream); padding:8px 4px; margin-left:auto}
+  footer a:hover{color:var(--amber-bright)}
+
+  @media (max-width:960px){
+    .voices-grid{grid-template-columns:1fr}
+    .work-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step{border-bottom:1px solid var(--line)}
+    .step:nth-child(2){border-right:none}
+    .step:nth-child(3),.step:nth-child(4){border-bottom:none}
+  }
+  @media (max-width:760px){
+    .hero-grid{grid-template-columns:1fr}
+    .portrait{max-width:480px; width:100%}
+    .svc-grid{grid-template-columns:1fr}
+    .svc{border-right:none; border-bottom:1px solid var(--line)}
+    .svc:last-child{border-bottom:none}
+    .svc-panel{grid-template-columns:1fr}
+    .nav-in a.link{display:none}
+    .nav-in a.link.keep{display:block}
+  }
+  @media (max-width:540px){
+    .work-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:none; border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:none}
+    .filters .count{margin-left:0; width:100%}
+    .vault .btn{margin-left:0}
+    .frame{padding:22px 28px}
+    .frame::before,.frame::after{width:28px; background-size:28px 28px}
+    footer a{margin-left:0}
+  }
+  @media (hover:none){
+    .work:hover, .voice:hover{transform:none; box-shadow:none}
+    .work:hover .art img.poster{transform:none}
+    .voice:hover .qmark{transform:none; text-shadow:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none}
+    .work:hover, .work:focus-within, .voice:hover{transform:none}
+    .work:hover .art img.poster, .voice:hover .qmark{transform:none}
+    .marquee-track{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="letterbox" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <div class="nav-in">
+    <a class="mark" href="#top" aria-label="Alwin, back to top">ALWIN<i>.</i></a>
+    <a class="link keep" href="#work">Work</a>
+    <a class="link" href="#services">Services</a>
+    <a class="link" href="#process">Process</a>
+    <a class="link" href="#testimonials">Kind words</a>
+    <a class="btn" href="mailto:alwinxreji.official@gmail.com?subject=Let%27s%20make%20something%20cinematic">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Social Media · Editing · Videography</span>
+      <h1 class="name" aria-label="Alwin">Alwin<span class="dot">.</span></h1>
+      <div class="role-line">
+        <span>Your</span>
+        <span class="role-pill" id="rolePill">Editor</span>
+      </div>
+      <p class="lede">I'm Alwin — a final-year student at Christ University, Bangalore, and a freelance social media manager, editor, and videographer. I shoot and cut stories that feel alive: stage performances, campus events, brand reels, and theatre advertisements. Give me a moment worth capturing, and I'll find the frame, the rhythm, and the reason to stop scrolling.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#work">View the work</a>
+        <a class="btn" href="mailto:alwinxreji.official@gmail.com?subject=New%20project%20enquiry&body=Hi%20Alwin%2C%0A%0AI%27d%20like%20to%20start%20a%20project%20with%20you.%0A%0AProject%20type%3A%20%0ADate%20%2F%20location%3A%20%0AWhat%20I%20need%3A%20%0A">Start a project</a>
+      </div>
+      <p class="avail mono"><i></i>Based in Bangalore · Available for freelance projects</p>
+    </div>
+    <figure class="portrait" style="margin:0">
+      <div class="frame">
+        <div class="still">
+          <img src="assets/cec4b595d1.jpg" alt="Alwin in a white shirt, seen in profile on the beach at sunset, with an orange sky over the sea behind him" width="1000" height="1333" />
+          <span class="rec"><i></i>REC</span>
+          <span class="tc">00:00:12:08</span>
+          <figcaption><span>Golden hour.</span><span class="mono">Alwin</span></figcaption>
+        </div>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack"></div>
+</div>
+
+<main class="wrap">
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Services</span>
+        <h2>What I <em>do</em></h2>
+      </div>
+      <p class="aside">Three disciplines, one pair of hands — so nothing gets lost between the shoot, the edit and the feed. Hover or tap a segment to explore it.</p>
+    </div>
+    <div class="svc-grid" role="tablist" aria-label="Services">
+      <button class="svc reveal" role="tab" aria-selected="true" data-svc="social">
+        <span class="num">No. 01</span>
+        <h3>Social Media Manager</h3>
+        <p>Your pages, handled end to end — planned, posted and consistently worth following.</p>
+        <span class="tag">the feed, handled</span>
+      </button>
+      <button class="svc reveal" role="tab" aria-selected="false" data-svc="edit">
+        <span class="num">No. 02</span>
+        <h3>Editor</h3>
+        <p>Raw footage in, thumb-stopping video out. Tight cuts, considered pacing, zero dead air.</p>
+        <span class="tag">cuts on the beat</span>
+      </button>
+      <button class="svc reveal" role="tab" aria-selected="false" data-svc="video">
+        <span class="num">No. 03</span>
+        <h3>Videographer</h3>
+        <p>On-set shooting with an editor's eye — footage that arrives ready to cut.</p>
+        <span class="tag">behind the lens</span>
+      </button>
+    </div>
+    <div class="svc-panel reveal" id="svcPanel" aria-live="polite">
+      <div>
+        <h3 id="svcTitle"></h3>
+        <p id="svcDesc"></p>
+      </div>
+      <ul class="chips" id="svcChips"></ul>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Portfolio</span>
+        <h2>Selected <em>work</em></h2>
+      </div>
+      <p class="aside">Six pieces from the timeline. Press play — every film plays right here on the page.</p>
+    </div>
+    <div class="filters reveal" role="group" aria-label="Filter work by category">
+      <button class="chip-btn" data-filter="all" aria-pressed="true">All pieces</button>
+      <button class="chip-btn" data-filter="stage" aria-pressed="false">Stage &amp; Events</button>
+      <button class="chip-btn" data-filter="commercial" aria-pressed="false">Commercial</button>
+      <button class="chip-btn" data-filter="reels" aria-pressed="false">Reels</button>
+      <span class="count mono" id="workCount"></span>
+    </div>
+
+    <div class="work-grid" id="workGrid">
+      <article class="work reveal" data-cat="commercial">
+        <button class="art" type="button" data-open="04" aria-label="Play Theatre Advertisement — Thar Roxx">
+          <img class="poster" src="assets/b1fccd1cbe.jpg" alt="Red and black Thar Roxx SUVs circling through smoke, seen from above" loading="lazy" />
+          <span class="shade"></span><span class="big" aria-hidden="true">01</span>
+          <span class="dur mono">0:23</span><span class="scene-lbl mono">Scene 01</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#f5ead6"/></svg></span>
+        </button>
+        <div class="work-body"><h3>Theatre Advertisement — Thar Roxx</h3><p class="meta mono">Commercial · 0:23</p>
+        <button class="watch" type="button" data-open="04">Watch here <span class="arr">▶</span></button></div>
+      </article>
+
+      <article class="work reveal" data-cat="stage">
+        <button class="art" type="button" data-open="03" aria-label="Play DIGIVERSITY 2025 — EY GDS">
+          <img class="poster" src="assets/ed45cbc46b.jpg" alt="Black-and-white collage of speakers at podiums with EY GDS Digiversity 2025 titles" loading="lazy" />
+          <span class="shade"></span><span class="big" aria-hidden="true">02</span>
+          <span class="dur mono">1:13</span><span class="scene-lbl mono">Scene 02</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#f5ead6"/></svg></span>
+        </button>
+        <div class="work-body"><h3>DIGIVERSITY 2025 — EY GDS</h3><p class="meta mono">Stage &amp; Events · 1:13</p>
+        <button class="watch" type="button" data-open="03">Watch here <span class="arr">▶</span></button></div>
+      </article>
+
+      <article class="work reveal" data-cat="stage">
+        <button class="art" type="button" data-open="01" aria-label="Play Cinematic Shot — Christ University">
+          <img class="poster" src="assets/0965621119.jpg" alt="Performer in white with arms outstretched on a dark stage under spotlights" loading="lazy" />
+          <span class="shade"></span><span class="big" aria-hidden="true">03</span>
+          <span class="dur mono">0:14</span><span class="scene-lbl mono">Scene 03</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#f5ead6"/></svg></span>
+        </button>
+        <div class="work-body"><h3>Cinematic Shot — Christ University</h3><p class="meta mono">Stage &amp; Events · 0:14</p>
+        <button class="watch" type="button" data-open="01">Watch here <span class="arr">▶</span></button></div>
+      </article>
+
+      <article class="work reveal" data-cat="stage">
+        <button class="art" type="button" data-open="02" aria-label="Play Stage Drama — Live Theatre">
+          <img class="poster" src="assets/cf63ec7726.jpg" alt="Two actors in a purple-lit stage scene, one handing a note to the other" loading="lazy" />
+          <span class="shade"></span><span class="big" aria-hidden="true">04</span>
+          <span class="dur mono">0:08</span><span class="scene-lbl mono">Scene 04</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#f5ead6"/></svg></span>
+        </button>
+        <div class="work-body"><h3>Stage Drama — Live Theatre</h3><p class="meta mono">Stage &amp; Events · 0:08</p>
+        <button class="watch" type="button" data-open="02">Watch here <span class="arr">▶</span></button></div>
+      </article>
+
+      <article class="work reveal" data-cat="commercial reels">
+        <button class="art vert" type="button" data-open="05" aria-label="Play Promo Reel — Shades Boutique">
+          <img class="poster" src="assets/0ba2311fa9.jpg" alt="Woman in a white and red printed outfit smiling beside a tree outdoors" loading="lazy" />
+          <span class="shade"></span><span class="big" aria-hidden="true">05</span>
+          <span class="dur mono">0:42</span><span class="scene-lbl mono">Scene 05</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#f5ead6"/></svg></span>
+        </button>
+        <div class="work-body"><h3>Promo Reel — Shades Boutique</h3><p class="meta mono">Commercial reel · 0:42</p>
+        <button class="watch" type="button" data-open="05">Watch here <span class="arr">▶</span></button></div>
+      </article>
+
+      <article class="work reveal" data-cat="commercial reels">
+        <button class="art vert" type="button" data-open="06" aria-label="Play Ethnic Wear — Shades Boutique">
+          <img class="poster" src="assets/cd61269156.jpg" alt="Woman in a patterned gold ethnic outfit walking along a garden path" loading="lazy" />
+          <span class="shade"></span><span class="big" aria-hidden="true">06</span>
+          <span class="dur mono">0:31</span><span class="scene-lbl mono">Scene 06</span>
+          <span class="play"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z" fill="#f5ead6"/></svg></span>
+        </button>
+        <div class="work-body"><h3>Ethnic Wear — Shades Boutique</h3><p class="meta mono">Commercial reel · 0:31</p>
+        <button class="watch" type="button" data-open="06">Watch here <span class="arr">▶</span></button></div>
+      </article>
+
+    </div>
+
+    <div class="vault reveal">
+      <div>
+        <h3>Want a film like <em>these?</em></h3>
+        <p>Stage, event, commercial or reel — tell me what you're making and I'll shoot, cut and post it.</p>
+      </div>
+      <a class="btn solid" href="mailto:alwinxreji.official@gmail.com?subject=New%20project%20enquiry&body=Hi%20Alwin%2C%0A%0AI%27d%20like%20to%20start%20a%20project%20with%20you.%0A%0AProject%20type%3A%20%0ADate%20%2F%20location%3A%20%0AWhat%20I%20need%3A%20%0A">Start a project</a>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Process</span>
+        <h2>How we'll <em>work</em></h2>
+      </div>
+      <p class="aside">A clear, four-step process from first conversation to final delivery.</p>
+    </div>
+    <div class="steps">
+      <button class="step reveal on"><span class="n">01</span><h3>Chat &amp; brief</h3><p>Tell me the goal, the tone and the deadline. I'll tell you exactly what's possible — and what it will take.</p></button>
+      <button class="step reveal"><span class="n">02</span><h3>Shoot / gather</h3><p>I shoot it fresh, or we work through your existing footage and find the strongest material in it.</p></button>
+      <button class="step reveal"><span class="n">03</span><h3>Cut &amp; polish</h3><p>First cut, your feedback, then captions, sound and colour until it sits exactly right.</p></button>
+      <button class="step reveal"><span class="n">04</span><h3>Post &amp; deliver</h3><p>Final files in every format you need — and if I'm running your socials, published at the right moment too.</p></button>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow">Endorsements</span>
+        <h2>Kind <em>words</em></h2>
+      </div>
+      <p class="aside">What working with me is like — in the words clients reach for when the final cut lands.</p>
+    </div>
+    <div class="voices-grid">
+      <figure class="voice featured reveal">
+        <span class="qmark" aria-hidden="true">&ldquo;</span>
+        <blockquote><p>Honestly, I didn't have to explain much. Alwin understood the vibe we wanted, shot it clean, and the edit came back feeling like the day itself. We ended up using it everywhere.</p></blockquote>
+        <figcaption><span class="who">Mahindra Group</span></figcaption>
+      </figure>
+      <div class="voices-stack">
+        <figure class="voice reveal">
+          <span class="qmark" aria-hidden="true">&ldquo;</span>
+          <blockquote><p>He's quick, but not careless. A few small changes, no back-and-forth drama, and the reel was ready to post. That's rare.</p></blockquote>
+          <figcaption><span class="who">Akhil Nair<span class="role">Ernest &amp; Young</span></span></figcaption>
+        </figure>
+        <figure class="voice reveal">
+          <span class="qmark" aria-hidden="true">&ldquo;</span>
+          <blockquote><p>Our reel didn't look like the usual boutique video. It felt premium, people commented on it, and a couple of customers even asked who shot it.</p></blockquote>
+          <figcaption><span class="who">Shades Boutique</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="big-cta reveal">
+      <span class="eyebrow">Now booking</span>
+      <h2>Let's make something<br/><em>cinematic</em></h2>
+      <p>Have a project, a page, or a hard drive of raw footage? One email is all it takes — tell me what you're making and I'll reply with ideas, timelines and next steps.</p>
+      <div class="contact-row">
+        <a class="btn solid" id="hireBtn" href="mailto:alwinxreji.official@gmail.com?subject=Hello%20Alwin&body=Hi%20Alwin%2C%0A%0A">Email Alwin</a>
+        <a class="btn" href="https://www.linkedin.com/in/alwinxreji" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <div class="email-line">
+        <code>alwinxreji.official@gmail.com</code>
+        <button class="copy-btn" id="copyBtn">Copy email</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Alwin</span>
+  <span class="sig">Shoot — cut — post.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<div class="letterbox bottom" aria-hidden="true"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-backdrop" data-close></div>
+  <div class="lb-frame" id="lbFrame">
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close video">✕</button>
+    <video id="lbVideo" controls playsinline preload="none"></video>
+    <div class="lb-bar">
+      <h3 id="lbTitle"></h3>
+      <div class="lb-nav">
+        <button class="lb-btn" id="lbPrev" type="button">← Prev</button>
+        <button class="lb-btn" id="lbNext" type="button">Next →</button>
+      </div>
+      <p class="meta mono" id="lbMeta"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* marquee */
+  var words = ["Shoot","Cut","Post","Repeat","Reels","Edits","Stories","Feeds worth following"];
+  var seq = words.map(function(w){ return "<span>"+w+" <b>◆</b></span>"; }).join("");
+  document.getElementById("marqueeTrack").innerHTML = seq + seq;
+
+  /* rotating role */
+  var roles = ["Editor","Videographer","Social Media Manager"];
+  var pill = document.getElementById("rolePill"), ri = 0;
+  if(!reduced){
+    setInterval(function(){
+      ri = (ri+1) % roles.length;
+      pill.classList.remove("flip"); void pill.offsetWidth;
+      pill.textContent = roles[ri];
+      pill.classList.add("flip");
+    }, 2600);
+  }
+
+  /* services tabs */
+  var svcData = {
+    social:{ title:"Social Media <em>Manager</em>",
+      desc:"Hand me the keys to your pages. I plan the calendar, create the content and keep your feed alive — so you can run the business while the algorithm does its thing.",
+      chips:["Content calendars","Reels & shorts","Captions that sound human","Posting & scheduling","Trend spotting","Page makeovers"] },
+    edit:{ title:"The <em>Editor</em>",
+      desc:"Send the raw footage, get back something people watch twice. Pacing, captions, sound design and colour — every frame earns its place.",
+      chips:["Reels & shorts","Long-form edits","Animated captions","Sound design","Colour grading","Hooks & pacing"] },
+    video:{ title:"The <em>Videographer</em>",
+      desc:"Need it shot right the first time? I film with the final edit already in mind — clean audio, considered light, and b-roll you will actually use.",
+      chips:["Brand & product shoots","Events & behind-the-scenes","Interviews","B-roll packages","Vertical-first filming","Same-day selects"] }
+  };
+  var svcBtns = document.querySelectorAll(".svc");
+  var svcPanel = document.getElementById("svcPanel");
+  var currentSvc = null;
+  function setSvc(key){
+    if(key === currentSvc) return;
+    var first = currentSvc === null;
+    currentSvc = key;
+    var d = svcData[key];
+    document.getElementById("svcTitle").innerHTML = d.title;
+    document.getElementById("svcDesc").textContent = d.desc;
+    document.getElementById("svcChips").innerHTML = d.chips.map(function(c){return "<li>"+c+"</li>";}).join("");
+    svcBtns.forEach(function(b){ b.setAttribute("aria-selected", b.dataset.svc===key ? "true":"false"); });
+    if(!first && !reduced){
+      svcPanel.classList.remove("svc-swap");
+      void svcPanel.offsetWidth; /* restart the transition */
+      svcPanel.classList.add("svc-swap");
+    }
+  }
+  var hoverCapable = window.matchMedia("(hover:hover) and (pointer:fine)");
+  svcBtns.forEach(function(b){
+    /* desktop: reveal on hover, no click needed */
+    b.addEventListener("mouseenter", function(){
+      if(hoverCapable.matches) setSvc(b.dataset.svc);
+    });
+    /* touch + keyboard fallback: tap or focus also reveals */
+    b.addEventListener("click", function(){ setSvc(b.dataset.svc); });
+    b.addEventListener("focus", function(){ setSvc(b.dataset.svc); });
+  });
+  setSvc("social");
+
+  /* work filter + subtle tilt */
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".work"));
+  var countEl = document.getElementById("workCount");
+  function applyFilter(f){
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = f==="all" || (" "+(c.dataset.cat||"")+" ").indexOf(" "+f+" ") > -1;
+      c.classList.toggle("hide", !ok);
+      if(ok) shown++;
+    });
+    countEl.textContent = "Showing " + shown + " / " + cards.length + " pieces";
+    document.querySelectorAll("[data-filter]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.filter===f ? "true":"false");
+    });
+  }
+  document.querySelectorAll("[data-filter]").forEach(function(b){
+    b.addEventListener("click", function(){ applyFilter(b.dataset.filter); });
+  });
+  applyFilter("all");
+
+  if(window.matchMedia("(pointer:fine)").matches && !reduced){
+    cards.forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX-r.left)/r.width - .5, y = (e.clientY-r.top)/r.height - .5;
+        card.style.transform = "perspective(900px) rotateY("+(x*4)+"deg) rotateX("+(-y*4)+"deg) translateY(-12px) scale(1.015)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform=""; });
+    });
+  }
+
+  /* video lightbox — films play right here, no Drive trip */
+  var films = {
+    "01":{title:"Cinematic Shot — Christ University", meta:"Scene 03 · Stage & Events · 0:14", src:"assets/22acce6328.mp4", poster:"assets/0965621119.jpg", vert:false},
+    "02":{title:"Stage Drama — Live Theatre", meta:"Scene 04 · Stage & Events · 0:08", src:"assets/b8bf09d2cc.mp4", poster:"assets/cf63ec7726.jpg", vert:false},
+    "03":{title:"DIGIVERSITY 2025 — EY GDS", meta:"Scene 02 · Stage & Events · 1:13", src:"assets/79d9793a7d.mp4", poster:"assets/ed45cbc46b.jpg", vert:false},
+    "04":{title:"Theatre Advertisement — Thar Roxx", meta:"Scene 01 · Commercial · 0:23", src:"assets/b0c2258cf8.mp4", poster:"assets/b1fccd1cbe.jpg", vert:false},
+    "05":{title:"Promo Reel — Shades Boutique", meta:"Scene 05 · Commercial reel · 0:42", src:"assets/7a994c76bb.mp4", poster:"assets/0ba2311fa9.jpg", vert:true},
+    "06":{title:"Ethnic Wear — Shades Boutique", meta:"Scene 06 · Commercial reel · 0:31", src:"assets/30e70fd737.mp4", poster:"assets/cd61269156.jpg", vert:true}
+  };
+  var filmOrder = ["04","03","01","02","05","06"];
+  var lightbox = document.getElementById("lightbox"),
+      lbFrame = document.getElementById("lbFrame"),
+      lbVideo = document.getElementById("lbVideo"),
+      lbTitle = document.getElementById("lbTitle"),
+      lbMeta = document.getElementById("lbMeta"),
+      lbClose = document.getElementById("lbClose"),
+      currentFilm = null, lastFocus = null;
+  function pauseAllVideos(){
+    document.querySelectorAll("video").forEach(function(v){ if(!v.paused) v.pause(); });
+  }
+  function openFilm(num){
+    var f = films[num]; if(!f) return;
+    pauseAllVideos();
+    currentFilm = num;
+    lbTitle.textContent = f.title;
+    lbMeta.textContent = f.meta;
+    lbFrame.classList.toggle("vertical", !!f.vert);
+    lbVideo.poster = f.poster;
+    if(lbVideo.getAttribute("src") !== f.src){ lbVideo.src = f.src; }
+    lightbox.hidden = false;
+    requestAnimationFrame(function(){ lightbox.classList.add("open"); });
+    document.body.classList.add("lb-open");
+    var p = lbVideo.play();
+    if(p && p.catch) p.catch(function(){ /* controls remain for a manual press */ });
+  }
+  function closeFilm(){
+    pauseAllVideos();
+    lbVideo.removeAttribute("src");
+    lbVideo.load();
+    currentFilm = null;
+    lightbox.classList.remove("open");
+    lightbox.hidden = true;
+    document.body.classList.remove("lb-open");
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function stepFilm(dir){
+    var i = filmOrder.indexOf(currentFilm);
+    if(i < 0) return;
+    openFilm(filmOrder[(i + dir + filmOrder.length) % filmOrder.length]);
+  }
+  document.querySelectorAll("[data-open]").forEach(function(btn){
+    btn.addEventListener("click", function(){ lastFocus = btn; openFilm(btn.dataset.open); });
+  });
+  lbClose.addEventListener("click", closeFilm);
+  lightbox.querySelector("[data-close]").addEventListener("click", closeFilm);
+  document.getElementById("lbPrev").addEventListener("click", function(){ stepFilm(-1); });
+  document.getElementById("lbNext").addEventListener("click", function(){ stepFilm(1); });
+  document.addEventListener("keydown", function(e){
+    if(lightbox.hidden) return;
+    if(e.key === "Escape") closeFilm();
+    else if(e.key === "ArrowRight") stepFilm(1);
+    else if(e.key === "ArrowLeft") stepFilm(-1);
+  });
+  lbVideo.addEventListener("play", function(){
+    document.querySelectorAll("video").forEach(function(v){ if(v !== lbVideo && !v.paused) v.pause(); });
+  });
+
+  /* process steps */
+  document.querySelectorAll(".step").forEach(function(s){
+    s.addEventListener("click", function(){
+      document.querySelectorAll(".step").forEach(function(x){ x.classList.remove("on"); });
+      s.classList.add("on");
+    });
+  });
+
+  /* copy email */
+  var copyBtn = document.getElementById("copyBtn");
+  copyBtn.addEventListener("click", function(){
+    var email = "alwinxreji.official@gmail.com";
+    function done(){ copyBtn.textContent="Copied ✓"; setTimeout(function(){ copyBtn.textContent="Copy email"; }, 2000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=email; document.body.appendChild(ta);
+      ta.select(); try{ document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+
+  /* scroll reveal */
+  if("IntersectionObserver" in window && !reduced){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    },{threshold:.1});
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
